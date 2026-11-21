@@ -5686,6 +5686,15 @@ function crossTransfers(t){
   return out;
 }
 
+/* удаление траты/возврата свайпом — только после подтверждения */
+(function(){ var _sd = swDelete; swDelete = function(el){ var k = (el && el.getAttribute("data-sw") || "").split(":");
+  if (k[0] !== "money") return _sd.apply(this, arguments);
+  var t = trip(), e = t && t.money.filter(function(x){ return x.id === k[1]; })[0]; if (!e) return _sd.apply(this, arguments);
+  var self = this, args = arguments;
+  ask(e.kind === "ref" ? "Удалить возврат?" : "Удалить трату?", "«"+(e.title || "Без названия")+"», "+money(e.amt, e.cur)+". Долги пересчитаются.", null, "Удалить",
+    function(){ _sd.apply(self, args); }, true);
+  var no = $("aNo"); if (no) no.onclick = function(){ closeAsk(); try { swSet(el, false); } catch(_){} }; }; })();
+
 </script>
 </body>
 </html>
