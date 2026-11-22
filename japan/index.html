@@ -5698,6 +5698,17 @@ function crossTransfers(t){
 /* новая трата/возврат никогда не продолжают редактирование предыдущей (шторку могли закрыть свайпом вниз, не через closeForm) */
 (function(){ ["addExp","addRef"].forEach(function(k){ var f = A[k]; A[k] = function(){ if (!S.mEditing) S.mEdit = null; return f.apply(this, arguments); }; }); })();
 
+/* деньги: внутри дня — по времени добавления, новые сверху (траты и возвраты вперемешку) */
+(function(){
+  ["expSave","refSave","paid"].forEach(function(k){ var f = A[k]; if (!f) return; A[k] = function(){
+    var t = trip(), before = {}; (t && t.money || []).forEach(function(e){ before[e.id] = 1; });
+    var mark = function(){ var t2 = trip(), ch = false; (t2 && t2.money || []).forEach(function(e){ if (!before[e.id] && !e.ct){ e.ct = Date.now(); ch = true; } }); if (ch){ schedule(); render(); } };
+    var r = f.apply(this, arguments); if (r && r.then) return r.then(function(x){ mark(); return x; }); mark(); return r; }; });
+  var _sm = SCR.money; SCR.money = function(r){ var t = trip(r.trip);
+    if (t && t.money) t.money.sort(function(a, b){ return a.date !== b.date ? (a.date < b.date ? 1 : -1) : (b.ct || 0) - (a.ct || 0); });
+    return _sm.apply(this, arguments); };
+})();
+
 </script>
 </body>
 </html>
