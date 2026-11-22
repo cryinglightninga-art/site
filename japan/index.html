@@ -5695,6 +5695,9 @@ function crossTransfers(t){
     function(){ _sd.apply(self, args); }, true);
   var no = $("aNo"); if (no) no.onclick = function(){ closeAsk(); try { swSet(el, false); } catch(_){} }; }; })();
 
+/* новая трата/возврат никогда не продолжают редактирование предыдущей (шторку могли закрыть свайпом вниз, не через closeForm) */
+(function(){ ["addExp","addRef"].forEach(function(k){ var f = A[k]; A[k] = function(){ if (!S.mEditing) S.mEdit = null; return f.apply(this, arguments); }; }); })();
+
 </script>
 </body>
 </html>
