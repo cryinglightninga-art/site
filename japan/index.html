@@ -4182,7 +4182,7 @@ function moneySaveWrap(orig){ return function(){
   [].forEach.call(dec, function(x){ x.value = numFmt(x.value); });
   if (t.money.length === n) return;               /* не прошла проверка — шторка осталась открытой */
   var nw = t.money.pop(), i = t.money.findIndex(function(x){ return x.id === id; });
-  if (i >= 0){ nw.id = id; nw.date = t.money[i].date; if (t.money[i].kind === "ref") nw.title = t.money[i].title; t.money[i] = nw; }
+  if (i >= 0){ nw.id = id; nw.date = t.money[i].date; if (t.money[i].ct) nw.ct = t.money[i].ct; if (t.money[i].kind === "ref") nw.title = t.money[i].title; t.money[i] = nw; }
   S.mEdit = null; render();
 }; }
 A.expSave = moneySaveWrap(A.expSave);
@@ -5638,10 +5638,10 @@ A.rcOpen = function(){ if (S.rc && S.rc.ok) openFileId(S.rc.id); };
   var _me = A.moneyEdit; A.moneyEdit = function(d){ var t = trip(), e = t.money.filter(function(x){ return x.id === d.id; })[0];
     S.mEditing = true; try { _me.apply(this, arguments); } finally { S.mEditing = false; }
     if (!e || ro()) return; S.rc = e.rc ? {id:e.rc, name:e.rcName || "Чек", ok:true} : null; moneyExtra(e); };
-  function wrap(orig){ return async function(){ var t = trip(), id = S.mEdit, n = t.money.length, date = val("fMd") || S.today, r = S.rc, fs = $("fsheet");
+  function wrap(orig){ return async function(){ var t = trip(), id = S.mEdit, n = t.money.length, seen = {}; t.money.forEach(function(x){ seen[x.id] = 1; }); var _x = 0, date = val("fMd") || S.today, r = S.rc, fs = $("fsheet");
     if (r && r.ok === null){ fs.classList.add("is-busy"); await r.pending; fs.classList.remove("is-busy"); }
     orig.apply(this, arguments);
-    var e = id ? t.money.filter(function(x){ return x.id === id; })[0] : (t.money.length > n ? t.money[t.money.length - 1] : null);
+    var e = id ? t.money.filter(function(x){ return x.id === id; })[0] : t.money.filter(function(x){ return !seen[x.id]; })[0];
     if (!e || (fs.classList.contains("is-open") && $("fMd"))) return;
     e.date = date; if (r && r.ok){ e.rc = r.id; e.rcName = r.name; } else if (!r){ delete e.rc; delete e.rcName; }
     S.rc = null; render(); }; }
@@ -5705,8 +5705,9 @@ function crossTransfers(t){
     var mark = function(){ var t2 = trip(), ch = false; (t2 && t2.money || []).forEach(function(e){ if (!before[e.id] && !e.ct){ e.ct = Date.now(); ch = true; } }); if (ch){ schedule(); render(); } };
     var r = f.apply(this, arguments); if (r && r.then) return r.then(function(x){ mark(); return x; }); mark(); return r; }; });
   var _sm = SCR.money; SCR.money = function(r){ var t = trip(r.trip);
-    if (t && t.money) t.money.sort(function(a, b){ return a.date !== b.date ? (a.date < b.date ? 1 : -1) : (b.ct || 0) - (a.ct || 0); });
-    return _sm.apply(this, arguments); };
+    if (!t || !t.money) return _sm.apply(this, arguments);
+    var keep = t.money; t.money = keep.slice().sort(function(a, b){ return a.date !== b.date ? (a.date < b.date ? 1 : -1) : (b.ct || 0) - (a.ct || 0); });
+    try { return _sm.apply(this, arguments); } finally { t.money = keep; } };
 })();
 
 </script>
