@@ -47,16 +47,16 @@
   var COPY = {
     ru: {
       typeLabel: 'Проект',
-      title: 'Wildberries',
-      lead: 'Крупнейший маркетплейс СНГ',
+      title: 'Wildberries — крупнейший маркетплейс\u00A0СНГ',
       tabs: { partners: 'WB Partners', bank: 'WB Bank' },
 
       partners: {
         meta: [
-          { label: 'Продукт', value: 'B2B · портал для продавцов маркетплейса' },
+          { label: 'Продукт', value: 'Портал для продавцов маркетплейса' },
           { label: 'Роль', value: 'Старший продуктовый дизайнер' },
           { label: 'Годы', value: '2024–2026' },
-          { label: 'Команда', value: 'Более 2 дизайнеров' }
+          { label: 'Команда', value: 'Более 2 дизайнеров' },
+          { label: 'Формат', value: 'B2B' }
         ],
         introLabel: 'Фоторедактор',
         introText: 'Фоторедактор — встроенный в портал продавца Wildberries инструмент для подготовки изображений карточки товара. Продавец собирает карточку прямо в кабинете: холст, шаблон, текст, фигуры, иконки, фон — без Photoshop и без подрядчика.',
@@ -107,9 +107,10 @@
 
       bank: {
         meta: [
-          { label: 'Продукт', value: 'B2C · мобильное банковское приложение' },
+          { label: 'Продукт', value: 'Мобильное банковское приложение' },
           { label: 'Роль', value: 'Старший продуктовый дизайнер' },
-          { label: 'Год', value: '2026 — сейчас' }
+          { label: 'Год', value: '2026 — сейчас' },
+          { label: 'Формат', value: 'B2C' }
         ],
         paras: [
           'С августа 2026 работаю в WB Bank над банковскими продуктами: платежи и переводы, апгрейд WB Кошелька, ЦФА и Инвесткопилка.'
@@ -119,16 +120,16 @@
 
     en: {
       typeLabel: 'Project',
-      title: 'Wildberries',
-      lead: 'The largest marketplace in the CIS',
+      title: 'Wildberries — the largest marketplace in\u00A0the\u00A0CIS',
       tabs: { partners: 'WB Partners', bank: 'WB Bank' },
 
       partners: {
         meta: [
-          { label: 'Product', value: 'B2B · portal for marketplace sellers' },
+          { label: 'Product', value: 'Portal for marketplace sellers' },
           { label: 'Role', value: 'Senior Product Designer' },
           { label: 'Years', value: '2024–2026' },
-          { label: 'Team', value: 'More than 2 designers' }
+          { label: 'Team', value: 'More than 2 designers' },
+          { label: 'Format', value: 'B2B' }
         ],
         introLabel: 'Photo editor',
         introText: 'The photo editor is a tool built into the Wildberries seller portal for preparing product card images. A seller puts the whole card together inside the account: canvas, template, text, shapes, icons, background — no Photoshop and no contractor.',
@@ -179,9 +180,10 @@
 
       bank: {
         meta: [
-          { label: 'Product', value: 'B2C · mobile banking app' },
+          { label: 'Product', value: 'Mobile banking app' },
           { label: 'Role', value: 'Senior Product Designer' },
-          { label: 'Year', value: '2026 — now' }
+          { label: 'Year', value: '2026 — now' },
+          { label: 'Format', value: 'B2C' }
         ],
         paras: [
           'Since August 2026 I have been working at WB Bank on banking products: payments and transfers, the WB Wallet upgrade, digital financial assets (DFA) and InvestJar.'
@@ -479,8 +481,7 @@
     content.textContent = '';
     content.appendChild(buildHero());
     content.appendChild(ui.badge(t.typeLabel));
-    content.appendChild(ui.title(t.title, 'has-lead'));
-    content.appendChild(ui.lead(t.lead));
+    content.appendChild(ui.title(t.title));
     content.appendChild(buildTabs(t));
 
     panel = el('div', 'tab-panel');
