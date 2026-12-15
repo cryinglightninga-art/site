@@ -59,7 +59,7 @@
   // Cover treatment per tile. Order matches COPY[lang].tiles.
   var TILE_META = [
     { type: 'project', c1: '#dfe3e6', c2: '#c3cad0', phones: true, href: 'easygoing.html' },
-    { type: 'project', badge: 'company', c1: '#d3d8dc', c2: '#b3bcc2', cover: 'assets/cover-wb-light.svg', coverDark: 'assets/cover-wb-dark.svg', bg: 'var(--bg-secondary)', coverSize: '58% auto', coverPos: '50.5% 50%', href: 'wb.html' },
+    { type: 'project', badge: 'company', c1: '#d3d8dc', c2: '#b3bcc2', cover: 'assets/cover-wb-light.svg', coverDark: 'assets/cover-wb-dark.svg', bg: 'var(--bg-secondary)', coverSize: '58% auto', coverPos: '50.5% 50%', growIn: true, href: 'wb.html' },
     { type: 'project', c1: '#dcd6cc', c2: '#c8c0b1', shapeAlt: true, stack: true, href: 'mujo.html' },
     { type: 'article', c1: '#e4e0d8', c2: '#d3cdc0', shapeAlt: true, video: 'assets/animation.mp4', href: 'animation-challenge.html' },
     { type: 'project', c1: '#d9d9dc', c2: '#bdbdc2', shape: true, fan: true, href: 'airtrip.html' },
@@ -231,7 +231,7 @@
       keepDecoded.push(preload(meta.cover));
       if (meta.coverDark) keepDecoded.push(preload(meta.coverDark));
 
-      var cover = el('div', 'cover' + (meta.tilt ? ' is-tilt' : '') + (meta.contain ? ' is-contain' : ''));
+      var cover = el('div', 'cover' + (meta.tilt ? ' is-tilt' : '') + (meta.contain ? ' is-contain' : '') + (meta.growIn ? ' is-grow' : ''));
       // Custom properties rather than an inline background-image: a card may
       // carry a second, dark-theme drawing, and only a stylesheet rule can
       // choose between them.
@@ -482,15 +482,10 @@
   function applyTileStates() {
     tiles.forEach(function (tile) {
       var hovered = state.isDesktop ? hoveredIndex === tile.index : !!inView[tile.index];
-      // On a phone this is the reveal, not a hover: it plays when the card
-      // first reaches the screen and then stays on. Taking it off again as the
-      // card scrolls past made the pictures restart their motion every time,
-      // which reads as flicker.
-      if (state.isDesktop) {
-        tile.node.classList.toggle('hovered', hovered);
-      } else if (hovered) {
-        tile.node.classList.add('hovered');
-      }
+      // On a phone this is the reveal, not a hover: it plays as the card comes
+      // onto the screen and is taken off once the card has left it entirely,
+      // so scrolling back to a card plays its motion again.
+      tile.node.classList.toggle('hovered', hovered);
       // Separate from 'hovered': set once, when the card first reaches the
       // screen, and never taken off again. A card that plays an entrance of
       // its own should play it on the way in and then stay put, not start
@@ -553,26 +548,30 @@
       applyTileStates();
       return;
     }
+    // A card counts as arrived once a third of it is on screen, and as gone
+    // only when none of it is left — so a card at the edge does not flicker
+    // between the two, and one scrolled back to plays its reveal again.
+    var onScreen = {};
     var io = new IntersectionObserver(function (entries) {
       var changed = false;
       entries.forEach(function (entry) {
         var idx = Number(entry.target.dataset.tileIndex);
-        if (entry.isIntersecting) {
+        onScreen[idx] = entry.isIntersecting;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
           if (!inView[idx]) {
             setTimeout(function () {
+              if (!onScreen[idx]) return;
               inView[idx] = true;
               applyTileStates();
             }, 220);
           }
-        } else if (inView[idx] && state.isDesktop) {
-          // Only the wide layout needs to know a card has left: on a phone the
-          // reveal is one-way, and forgetting would replay it.
+        } else if (!entry.isIntersecting && inView[idx]) {
           inView[idx] = false;
           changed = true;
         }
       });
       if (changed) applyTileStates();
-    }, { threshold: 0.35 });
+    }, { threshold: [0, 0.35] });
 
     tiles.forEach(function (tile) { io.observe(tile.node); });
   }

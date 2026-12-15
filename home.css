@@ -310,6 +310,21 @@
   .tile.hovered .soon-logo { transform: none; }
 
   .tile.hovered .cert-img { transform: rotate(-2.5deg); }
+
+  /* Two covers do grow as they come on screen, and settle at the size they
+     have at rest on a wide screen: the EasyGoing screens and the Wildberries
+     wordmark. A slower curve than the hover, since it follows the scroll. */
+  .phones-row {
+    transform: scale(0.88);
+    transition-duration: 0.8s;
+  }
+  .tile.hovered .phones-row { transform: scale(0.94); }
+
+  .cover.is-grow {
+    transform: scale(0.86);
+    transition-duration: 0.8s;
+  }
+  .tile.hovered .cover.is-grow { transform: none; }
 }
 
 /* Narrower on phones: at full tile width the screens crowded the card. The
