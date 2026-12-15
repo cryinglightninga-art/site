@@ -282,7 +282,7 @@
   }
 
   function ndaPair(shots) {
-    var pair = el('div', 'shot-pair');
+    var pair = el('div', 'shot-pair is-rail');
     shots.forEach(function (shot) { pair.appendChild(ndaShot(shot)); });
     return pair;
   }

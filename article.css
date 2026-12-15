@@ -1190,7 +1190,7 @@ a.photo-cell { cursor: pointer; }
 .edit-rail-wrap { position: relative; container-type: inline-size; }
 
 .edit-rail {
-  --edit-h: calc(100cqw * 1047 / 1440);
+  --edit-h: calc(86cqw * 1047 / 1440);
   display: flex;
   gap: 12px;
   overflow-x: auto;
@@ -1318,6 +1318,48 @@ a.photo-cell { cursor: pointer; }
 
 @media (hover: hover) and (pointer: fine) {
   .edit-rail-btn { display: flex; }
+}
+
+/* ── Phone: shot strips run to the screen edges ─────────────────────────── */
+
+/* On a phone every strip of shots — the photo editor and the projects after
+   it — scrolls sideways from edge to edge instead of being cut by the 16px
+   page margin, and a shot is a little narrower than the column, so the next
+   one shows at the right and says there is more. */
+@media (max-width: 899px) {
+  .edit-rail,
+  .shot-pair.is-rail {
+    margin-left: -16px;
+    margin-right: -16px;
+    padding-left: 16px;
+    padding-right: 0;
+    scroll-padding-left: 16px;
+  }
+
+  /* The end gap: a scroller drops its right padding, so a spacer holds it. */
+  .edit-rail::after,
+  .shot-pair.is-rail::after {
+    content: '';
+    flex: 0 0 4px;
+  }
+
+  .shot-pair.is-rail {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .shot-pair.is-rail::-webkit-scrollbar { display: none; }
+
+  .shot-pair.is-rail > .nda-shot {
+    flex: 0 0 calc((100% - 16px) * 0.86);
+    scroll-snap-align: start;
+  }
 }
 
 /* ── Desktop (>= 900px) ───────────────────────────────────────────────────── */
