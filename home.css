@@ -697,6 +697,40 @@
   .book.size-l { width: 132px; height: 200px; }
 }
 
+/* ── Phone: picture first, title under it ─────────────────────────────────── */
+
+/* On a phone the card is the picture with its type chip on it, and the title
+   sits under the picture in the page colour instead of over a dark scrim.
+   With the words outside, the cards get more air between them. The wide
+   layout keeps the title over the picture. */
+@media (max-width: 899px) {
+  .grid { gap: 28px; }
+
+  .tile,
+  .tile.is-soon.has-cover {
+    height: auto;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+  }
+
+  .tile-media {
+    position: relative;
+    height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-secondary);
+  }
+
+  .tile-scrim { display: none; }
+
+  .tile-title {
+    position: static;
+    margin-top: 12px;
+    color: var(--text-primary);
+  }
+}
+
 /* ── Reduced motion ───────────────────────────────────────────────────────── */
 
 /* With Reduce Motion on, the covers used to snap while the labels still faded
