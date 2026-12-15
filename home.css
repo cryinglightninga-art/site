@@ -704,7 +704,8 @@
    With the words outside, the cards get more air between them. The wide
    layout keeps the title over the picture. */
 @media (max-width: 899px) {
-  .grid { gap: 28px; }
+  /* 40px between cards — the step set in the Figma mockup «Главная · mobile». */
+  .grid { gap: 40px; }
 
   .tile,
   .tile.is-soon.has-cover {
