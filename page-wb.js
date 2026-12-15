@@ -51,6 +51,7 @@
 
       editor: {
         meta: [
+          { label: 'Компания', value: 'WB Partners' },
           { label: 'Роль', value: 'Старший продуктовый дизайнер' },
           { label: 'Год', value: '2025–2026' },
           { label: 'Команда', value: '2 дизайнера' },
@@ -90,6 +91,7 @@
 
       other: {
         meta: [
+          { label: 'Компания', value: 'WB Partners' },
           { label: 'Роль', value: 'Продуктовый дизайнер' },
           { label: 'Год', value: '2024–2025' },
           { label: 'Команда', value: 'Более 2 дизайнеров' },
@@ -121,6 +123,7 @@
 
       bank: {
         meta: [
+          { label: 'Компания', value: 'WB Банк' },
           { label: 'Роль', value: 'Продуктовый дизайнер' },
           { label: 'Год', value: '2026 — сейчас' },
           { label: 'Формат', value: 'B2C' }
@@ -138,6 +141,7 @@
 
       editor: {
         meta: [
+          { label: 'Company', value: 'WB Partners' },
           { label: 'Role', value: 'Sr. Product Designer' },
           { label: 'Year', value: '2025–2026' },
           { label: 'Team', value: '2 designers' },
@@ -177,6 +181,7 @@
 
       other: {
         meta: [
+          { label: 'Company', value: 'WB Partners' },
           { label: 'Role', value: 'Product Designer' },
           { label: 'Year', value: '2024–2025' },
           { label: 'Team', value: 'More than 2 designers' },
@@ -208,6 +213,7 @@
 
       bank: {
         meta: [
+          { label: 'Company', value: 'WB Bank' },
           { label: 'Role', value: 'Product Designer' },
           { label: 'Year', value: '2026 — now' },
           { label: 'Format', value: 'B2C' }
