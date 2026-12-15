@@ -48,14 +48,15 @@
     ru: {
       typeLabel: 'Проект',
       title: 'Wildberries',
+      lead: 'Крупнейший маркетплейс СНГ',
       tabs: { partners: 'WB Partners', bank: 'WB Bank' },
 
       partners: {
         meta: [
+          { label: 'Продукт', value: 'B2B · портал для продавцов маркетплейса' },
           { label: 'Роль', value: 'Старший продуктовый дизайнер' },
           { label: 'Годы', value: '2024–2026' },
-          { label: 'Команда', value: 'Более 2 дизайнеров' },
-          { label: 'Формат', value: 'B2B' }
+          { label: 'Команда', value: 'Более 2 дизайнеров' }
         ],
         introLabel: 'Фоторедактор',
         introText: 'Фоторедактор — встроенный в портал продавца Wildberries инструмент для подготовки изображений карточки товара. Продавец собирает карточку прямо в кабинете: холст, шаблон, текст, фигуры, иконки, фон — без Photoshop и без подрядчика.',
@@ -106,9 +107,9 @@
 
       bank: {
         meta: [
+          { label: 'Продукт', value: 'B2C · мобильное банковское приложение' },
           { label: 'Роль', value: 'Старший продуктовый дизайнер' },
-          { label: 'Год', value: '2026 — сейчас' },
-          { label: 'Формат', value: 'B2C' }
+          { label: 'Год', value: '2026 — сейчас' }
         ],
         paras: [
           'С августа 2026 работаю в WB Bank над банковскими продуктами: платежи и переводы, апгрейд WB Кошелька, ЦФА и Инвесткопилка.'
@@ -119,14 +120,15 @@
     en: {
       typeLabel: 'Project',
       title: 'Wildberries',
+      lead: 'The largest marketplace in the CIS',
       tabs: { partners: 'WB Partners', bank: 'WB Bank' },
 
       partners: {
         meta: [
+          { label: 'Product', value: 'B2B · portal for marketplace sellers' },
           { label: 'Role', value: 'Senior Product Designer' },
           { label: 'Years', value: '2024–2026' },
-          { label: 'Team', value: 'More than 2 designers' },
-          { label: 'Format', value: 'B2B' }
+          { label: 'Team', value: 'More than 2 designers' }
         ],
         introLabel: 'Photo editor',
         introText: 'The photo editor is a tool built into the Wildberries seller portal for preparing product card images. A seller puts the whole card together inside the account: canvas, template, text, shapes, icons, background — no Photoshop and no contractor.',
@@ -177,9 +179,9 @@
 
       bank: {
         meta: [
+          { label: 'Product', value: 'B2C · mobile banking app' },
           { label: 'Role', value: 'Senior Product Designer' },
-          { label: 'Year', value: '2026 — now' },
-          { label: 'Format', value: 'B2C' }
+          { label: 'Year', value: '2026 — now' }
         ],
         paras: [
           'Since August 2026 I have been working at WB Bank on banking products: payments and transfers, the WB Wallet upgrade, digital financial assets (DFA) and InvestJar.'
@@ -249,18 +251,6 @@
     return row;
   }
 
-  // The caption sits above the shot: you read what you are about to look at.
-  function figure(src, caption, w, h) {
-    var wrap = el('div', 'shot-figure');
-    var cap = el('div', 'shot-caption');
-    cap.textContent = caption;
-    wrap.appendChild(cap);
-    wrap.appendChild(el('img', 'gallery-img', {
-      src: src, alt: '', loading: 'lazy', width: String(w), height: String(h)
-    }));
-    return wrap;
-  }
-
   var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
     + '<path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0'
     + ' 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V7a3 3 0 0 1'
@@ -292,51 +282,150 @@
   /* ── Panels ───────────────────────────────────────────────────────────── */
 
   // WB Partners is one longread: the photo editor first, then the media
-  // projects around it, each under its own heading.
+  // projects around it. Each project is its own section, so its text and
+  // shots read as one piece and the gap between sections is the widest.
   function fillPartners(t) {
     var c = t.partners;
-    panel.appendChild(ui.metaGrid(c.meta));
+    panel.appendChild(ui.metaGrid(c.meta, 'is-product'));
 
-    panel.appendChild(ui.block(c.introLabel, c.introText, 'is-large'));
-    panel.appendChild(ui.block(null, c.contextText));
-
-    panel.appendChild(ui.sectionHeading(c.doneLabel));
-    panel.appendChild(list(c.done));
-
-    panel.appendChild(ui.sectionHeading(c.resultLabel));
-    panel.appendChild(stats(c.stats));
-
-    var pair = el('div', 'shot-pair is-grouped');
-    pair.appendChild(figure('assets/wb-editor-before.webp', c.beforeCaption, 1440, 1024));
-    pair.appendChild(figure('assets/wb-editor-after.webp', c.afterCaption, 1440, 1024));
-    panel.appendChild(pair);
-
-    var trio = el('div', 'shot-trio');
-    EDITOR_SHOTS.forEach(function (shot) {
-      trio.appendChild(el('img', 'gallery-img', {
-        src: shot.src, alt: '', loading: 'lazy',
-        width: String(shot.w), height: String(shot.h)
-      }));
-    });
-    panel.appendChild(trio);
+    var editor = el('section', 'project');
+    editor.appendChild(ui.block(c.introLabel, c.introText + ' ' + c.contextText, 'is-large'));
+    editor.appendChild(ui.sectionHeading(c.doneLabel));
+    editor.appendChild(list(c.done));
+    editor.appendChild(ui.sectionHeading(c.resultLabel));
+    editor.appendChild(stats(c.stats));
+    editor.appendChild(editorRail(c));
+    panel.appendChild(editor);
 
     t.other.items.forEach(function (item) {
+      var section = el('section', 'project');
       var blocks = [ui.block(item.heading, item.paras[0], 'is-large')];
       item.paras.slice(1).forEach(function (text) {
         blocks.push(ui.block(null, text));
       });
-      blocks.forEach(function (node) { panel.appendChild(node); });
+      blocks.forEach(function (node) { section.appendChild(node); });
       if (item.shots) {
-        // The shots belong to the project right above them, so the text keeps
-        // them close and the gap below separates one project from the next.
         blocks[blocks.length - 1].classList.add('is-tight');
-        panel.appendChild(ndaPair(item.shots));
+        section.appendChild(ndaPair(item.shots));
       }
+      panel.appendChild(section);
     });
   }
 
+  /* ── Photo editor strip: before/after slider first, then the screens ──── */
+
+  var CHEVRONS = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    + '<path d="M9.5 7 4.5 12l5 5M14.5 7l5 5-5 5" fill="none" stroke="currentColor"'
+    + ' stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // One screen, two states: «after» underneath, «before» on top clipped at
+  // the handle. Only the handle drags on touch, so a swipe anywhere else
+  // still scrolls the strip; with a mouse a press anywhere moves it.
+  function compare(c) {
+    var box = el('div', 'compare');
+    box.style.setProperty('--pos', '50%');
+    box.appendChild(el('img', 'compare-img', {
+      src: 'assets/wb-editor-after.webp', alt: c.afterCaption, width: '1440', height: '1024', draggable: 'false'
+    }));
+    box.appendChild(el('img', 'compare-img is-before', {
+      src: 'assets/wb-editor-before.webp', alt: c.beforeCaption, width: '1440', height: '1024', draggable: 'false'
+    }));
+    var tagBefore = el('span', 'compare-tag is-before');
+    tagBefore.textContent = c.beforeCaption;
+    var tagAfter = el('span', 'compare-tag is-after');
+    tagAfter.textContent = c.afterCaption;
+    box.appendChild(tagBefore);
+    box.appendChild(tagAfter);
+
+    var line = el('div', 'compare-line');
+    var knob = el('button', 'compare-knob', {
+      type: 'button', role: 'slider', 'aria-label': c.beforeCaption + ' / ' + c.afterCaption,
+      'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '50'
+    });
+    knob.innerHTML = CHEVRONS;
+    line.appendChild(knob);
+    box.appendChild(line);
+
+    var pos = 50;
+    function set(p) {
+      pos = Math.max(0, Math.min(100, p));
+      box.style.setProperty('--pos', pos + '%');
+      knob.setAttribute('aria-valuenow', String(Math.round(pos)));
+      tagBefore.classList.toggle('is-hidden', pos < 18);
+      tagAfter.classList.toggle('is-hidden', pos > 82);
+    }
+    function fromEvent(e) {
+      var r = box.getBoundingClientRect();
+      set((e.clientX - r.left) / r.width * 100);
+    }
+    var dragging = false;
+    function start(e) {
+      dragging = true;
+      box.classList.add('is-dragging');
+      box.setPointerCapture(e.pointerId);
+      fromEvent(e);
+      e.preventDefault();
+    }
+    knob.addEventListener('pointerdown', start);
+    box.addEventListener('pointerdown', function (e) {
+      if (dragging || e.pointerType !== 'mouse' || e.target === knob || knob.contains(e.target)) return;
+      start(e);
+    });
+    box.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+    function stop() { dragging = false; box.classList.remove('is-dragging'); }
+    box.addEventListener('pointerup', stop);
+    box.addEventListener('pointercancel', stop);
+    knob.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { set(pos - 5); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { set(pos + 5); e.preventDefault(); }
+    });
+    return box;
+  }
+
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    + '<path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"'
+    + ' stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function editorRail(c) {
+    var wrap = el('div', 'edit-rail-wrap');
+    var rail = el('div', 'edit-rail');
+    rail.appendChild(compare(c));
+    EDITOR_SHOTS.forEach(function (shot) {
+      var img = el('img', 'edit-shot', {
+        src: shot.src, alt: '', loading: 'lazy', draggable: 'false',
+        width: String(shot.w), height: String(shot.h)
+      });
+      img.style.aspectRatio = shot.w + ' / ' + shot.h;
+      rail.appendChild(img);
+    });
+    wrap.appendChild(rail);
+
+    // Arrows for a mouse without a sideways wheel; each hides at its end.
+    var prev = el('button', 'edit-rail-btn is-prev', { type: 'button', 'aria-label': 'Prev' });
+    var next = el('button', 'edit-rail-btn is-next', { type: 'button', 'aria-label': 'Next' });
+    prev.innerHTML = ARROW;
+    next.innerHTML = ARROW;
+    wrap.appendChild(prev);
+    wrap.appendChild(next);
+    function step(dir) {
+      rail.scrollBy({ left: dir * rail.clientWidth * 0.8, behavior: 'smooth' });
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    function sync() {
+      var max = rail.scrollWidth - rail.clientWidth - 2;
+      prev.classList.toggle('is-off', rail.scrollLeft <= 2);
+      next.classList.toggle('is-off', rail.scrollLeft >= max);
+    }
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    rail.querySelectorAll('img').forEach(function (img) { img.addEventListener('load', sync); });
+    requestAnimationFrame(sync);
+    return wrap;
+  }
+
   function fillBank(t) {
-    panel.appendChild(ui.metaGrid(t.bank.meta));
+    panel.appendChild(ui.metaGrid(t.bank.meta, 'is-product'));
     t.bank.paras.forEach(function (text) {
       panel.appendChild(ui.block(null, text));
     });
@@ -390,7 +479,8 @@
     content.textContent = '';
     content.appendChild(buildHero());
     content.appendChild(ui.badge(t.typeLabel));
-    content.appendChild(ui.title(t.title));
+    content.appendChild(ui.title(t.title, 'has-lead'));
+    content.appendChild(ui.lead(t.lead));
     content.appendChild(buildTabs(t));
 
     panel = el('div', 'tab-panel');

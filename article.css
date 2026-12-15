@@ -1147,6 +1147,158 @@ a.photo-cell { cursor: pointer; }
   margin-bottom: 48px;
 }
 
+/* ── Wildberries: one project per section ─────────────────────────────────── */
+
+/* Inside a project the pieces sit close; between projects there is a rule and
+   the widest gap on the page, so it is clear what belongs to what. */
+.project + .project {
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--divider);
+}
+
+.project > :last-child { margin-bottom: 0; }
+.project .block { margin-bottom: 24px; }
+.project .block.is-tight { margin-bottom: 20px; }
+.project .section-heading { margin: 32px 0 14px; }
+.project .block-list { margin-bottom: 0; }
+.project .stat-row { margin-bottom: 20px; }
+
+/* ── Photo editor strip ─────────────────────────────────────────────────── */
+
+.edit-rail-wrap { position: relative; }
+
+.edit-rail {
+  --edit-h: 220px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.edit-rail::-webkit-scrollbar { display: none; }
+
+.edit-shot,
+.compare {
+  flex: none;
+  height: var(--edit-h);
+  width: auto;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: var(--bg-secondary);
+  scroll-snap-align: start;
+}
+
+.edit-shot { display: block; }
+
+.compare {
+  position: relative;
+  aspect-ratio: 1440 / 1024;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.compare-img.is-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+
+.compare-tag {
+  position: absolute;
+  top: 10px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 980px;
+  color: #fff;
+  background: rgba(20, 20, 20, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.compare-tag.is-before { left: 10px; }
+.compare-tag.is-after { right: 10px; }
+.compare-tag.is-hidden { opacity: 0; }
+
+.compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15), 0 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #1a1a1a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.compare-knob svg { width: 18px; height: 18px; }
+.compare { cursor: ew-resize; }
+.compare.is-dragging .compare-knob { transform: scale(1.08); }
+
+.edit-rail-btn {
+  position: absolute;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1a1a1a;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.edit-rail-btn svg { width: 18px; height: 18px; }
+.edit-rail-btn.is-prev { left: -14px; }
+.edit-rail-btn.is-prev svg { transform: scaleX(-1); }
+.edit-rail-btn.is-next { right: -14px; }
+.edit-rail-btn.is-off { opacity: 0; pointer-events: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .edit-rail-btn { display: flex; }
+}
+
 /* ── Desktop (>= 900px) ───────────────────────────────────────────────────── */
 
 @media (min-width: 900px) {
@@ -1167,6 +1319,11 @@ a.photo-cell { cursor: pointer; }
   .stat-value { font-size: 40px; line-height: 46px; }
   .shot-pair { grid-template-columns: 1fr 1fr; }
   .shot-trio { grid-template-columns: 1fr 1.40625fr 1.40625fr; }
+  /* The strip keeps the height the before/after pair had side by side. */
+  .edit-rail { --edit-h: 280px; }
+  /* Product carries a short description, so its column is the widest; the
+     same columns on both tabs keep the fields aligned when switching. */
+  .meta-grid.is-product { grid-template-columns: 1.5fr 1.3fr 0.9fr 1fr; }
   .stage-shot { border-radius: 8px; }
 
   .page-title { font-size: 40px; line-height: 46px; }
