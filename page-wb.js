@@ -1,7 +1,8 @@
 /* ============================================================================
-   Wildberries — three strands of work on one page: the seller photo editor,
-   the media projects around it, and the bank. Tabs swap the panel below the
-   title; the cover collage, the badge and the title stay put.
+   Wildberries — two departments on one page: WB Partners (the seller photo
+   editor and the media projects around it, as one longread) and WB Bank.
+   Tabs swap the panel below the title; the cover collage, the badge and the
+   title stay put.
    ========================================================================== */
 
 (function () {
@@ -47,28 +48,18 @@
     ru: {
       typeLabel: 'Проект',
       title: 'Wildberries',
-      tabs: { editor: 'Фоторедактор', other: 'Другие проекты', bank: 'WB Bank' },
+      tabs: { partners: 'WB Partners', bank: 'WB Bank' },
 
-      editor: {
+      partners: {
         meta: [
-          { label: 'Продукт', value: 'WB Partners', icon: 'assets/logo-wb-partners-icon.svg' },
-          { label: 'Год', value: '2025–2026' },
-          { label: 'Команда', value: '2 дизайнера' },
+          { label: 'Роль', value: 'Старший продуктовый дизайнер' },
+          { label: 'Годы', value: '2024–2026' },
+          { label: 'Команда', value: 'Более 2 дизайнеров' },
           { label: 'Формат', value: 'B2B' }
         ],
-        introLabel: 'Вводные',
+        introLabel: 'Фоторедактор',
         introText: 'Фоторедактор — встроенный в портал продавца Wildberries инструмент для подготовки изображений карточки товара. Продавец собирает карточку прямо в кабинете: холст, шаблон, текст, фигуры, иконки, фон — без Photoshop и без подрядчика.',
-        audienceText: 'Аудитория: продавцы Wildberries, менеджеры маркетплейсов, контент-менеджеры.',
-        valueText: 'Ценность: сократить время и порог входа в подготовку визуального контента — сделать инфографику доступной тому, кто не умеет в дизайн.',
-        contextLabel: 'Контекст',
         contextText: 'Я пришла в проект в октябре 2025 года. Редактор уже работал, но инструментов в нём было немного, поэтому задача была не собрать с нуля, а развивать. Я инициировала редизайн ради удобства, и дальше мы последовательно добавляли функциональность, в том числе AI-инструменты.',
-        challengesLabel: 'Вызовы',
-        challenges: [
-          'сохранить простоту интерфейса, когда инструментов становится больше;',
-          'встроить AI в сам процесс редактирования, а не положить рядом отдельным разделом;',
-          'сделать сложные сценарии понятными без навыков дизайна;',
-          'провести пользователя от загрузки изображения до сохранения без тупиков.'
-        ],
         doneLabel: 'Что сделала',
         done: [
           'редизайн интерфейса редактора;',
@@ -89,12 +80,6 @@
       },
 
       other: {
-        meta: [
-          { label: 'Продукт', value: 'WB Partners', icon: 'assets/logo-wb-partners-icon.svg' },
-          { label: 'Год', value: '2024–2025' },
-          { label: 'Команда', value: 'Более 2 дизайнеров' },
-          { label: 'Формат', value: 'B2B' }
-        ],
         items: [
           {
             heading: 'А/Б-тесты',
@@ -121,7 +106,7 @@
 
       bank: {
         meta: [
-          { label: 'Продукт', value: 'WB Bank', icon: 'assets/logo-wb-bank.svg' },
+          { label: 'Роль', value: 'Старший продуктовый дизайнер' },
           { label: 'Год', value: '2026 — сейчас' },
           { label: 'Формат', value: 'B2C' }
         ],
@@ -134,28 +119,18 @@
     en: {
       typeLabel: 'Project',
       title: 'Wildberries',
-      tabs: { editor: 'Photo editor', other: 'Other projects', bank: 'WB Bank' },
+      tabs: { partners: 'WB Partners', bank: 'WB Bank' },
 
-      editor: {
+      partners: {
         meta: [
-          { label: 'Product', value: 'WB Partners', icon: 'assets/logo-wb-partners-icon.svg' },
-          { label: 'Year', value: '2025–2026' },
-          { label: 'Team', value: '2 designers' },
+          { label: 'Role', value: 'Senior Product Designer' },
+          { label: 'Years', value: '2024–2026' },
+          { label: 'Team', value: 'More than 2 designers' },
           { label: 'Format', value: 'B2B' }
         ],
-        introLabel: 'Context',
+        introLabel: 'Photo editor',
         introText: 'The photo editor is a tool built into the Wildberries seller portal for preparing product card images. A seller puts the whole card together inside the account: canvas, template, text, shapes, icons, background — no Photoshop and no contractor.',
-        audienceText: 'Audience: Wildberries sellers, marketplace managers, content managers.',
-        valueText: 'Value: cut the time and the barrier to entry for preparing visual content — make infographics available to people who do not design.',
-        contextLabel: 'Where it started',
         contextText: 'I joined the project in October 2025. The editor already worked, but it had few tools, so the task was not to build it from scratch but to grow it. I initiated a redesign for usability, and from there we kept adding functionality, AI tools among them.',
-        challengesLabel: 'Challenges',
-        challenges: [
-          'keep the interface simple as the number of tools grows;',
-          'build AI into the editing process itself rather than parking it in a separate section;',
-          'make complex scenarios clear to people without design skills;',
-          'carry the user from uploading an image to saving the result without dead ends.'
-        ],
         doneLabel: 'What I did',
         done: [
           'redesigned the editor interface;',
@@ -176,12 +151,6 @@
       },
 
       other: {
-        meta: [
-          { label: 'Product', value: 'WB Partners', icon: 'assets/logo-wb-partners-icon.svg' },
-          { label: 'Year', value: '2024–2025' },
-          { label: 'Team', value: 'More than 2 designers' },
-          { label: 'Format', value: 'B2B' }
-        ],
         items: [
           {
             heading: 'A/B tests',
@@ -208,7 +177,7 @@
 
       bank: {
         meta: [
-          { label: 'Product', value: 'WB Bank', icon: 'assets/logo-wb-bank.svg' },
+          { label: 'Role', value: 'Senior Product Designer' },
           { label: 'Year', value: '2026 — now' },
           { label: 'Format', value: 'B2C' }
         ],
@@ -219,8 +188,14 @@
     }
   };
 
-  var TAB_KEYS = ['editor', 'other', 'bank'];
-  var active = 'editor';
+  var TAB_KEYS = ['partners', 'bank'];
+  var active = 'partners';
+
+  // Each tab is a department; its chip carries the same logo as the sidebar.
+  var TAB_LOGO = {
+    partners: 'assets/logo-wb-partners-icon.svg',
+    bank: 'assets/logo-wb-bank.svg'
+  };
 
   var content = document.querySelector('[data-content]');
   var panel = null;
@@ -316,18 +291,14 @@
 
   /* ── Panels ───────────────────────────────────────────────────────────── */
 
-  function fillEditor(t) {
-    var c = t.editor;
+  // WB Partners is one longread: the photo editor first, then the media
+  // projects around it, each under its own heading.
+  function fillPartners(t) {
+    var c = t.partners;
     panel.appendChild(ui.metaGrid(c.meta));
 
-    panel.appendChild(ui.block(c.introLabel, c.introText));
-    panel.appendChild(ui.block(null, c.audienceText));
-    panel.appendChild(ui.block(null, c.valueText));
-
-    panel.appendChild(ui.block(c.contextLabel, c.contextText));
-
-    panel.appendChild(ui.sectionHeading(c.challengesLabel));
-    panel.appendChild(list(c.challenges));
+    panel.appendChild(ui.block(c.introLabel, c.introText, 'is-large'));
+    panel.appendChild(ui.block(null, c.contextText));
 
     panel.appendChild(ui.sectionHeading(c.doneLabel));
     panel.appendChild(list(c.done));
@@ -348,12 +319,9 @@
       }));
     });
     panel.appendChild(trio);
-  }
 
-  function fillOther(t) {
-    panel.appendChild(ui.metaGrid(t.other.meta));
     t.other.items.forEach(function (item) {
-      var blocks = [ui.block(item.heading, item.paras[0])];
+      var blocks = [ui.block(item.heading, item.paras[0], 'is-large')];
       item.paras.slice(1).forEach(function (text) {
         blocks.push(ui.block(null, text));
       });
@@ -376,8 +344,7 @@
 
   function fillPanel(t) {
     panel.textContent = '';
-    if (active === 'editor') fillEditor(t);
-    else if (active === 'other') fillOther(t);
+    if (active === 'partners') fillPartners(t);
     else fillBank(t);
   }
 
@@ -389,7 +356,10 @@
       var btn = el('button', 'tab' + (key === active ? ' is-active' : ''), {
         type: 'button'
       });
-      btn.textContent = t.tabs[key];
+      var logo = el('span', 'tab-logo');
+      logo.style.backgroundImage = 'url("' + TAB_LOGO[key] + '")';
+      btn.appendChild(logo);
+      btn.appendChild(document.createTextNode(t.tabs[key]));
       // The current place carries a pulsing green dot, like a live activity,
       // instead of a word in the label.
       if (key === 'bank') {

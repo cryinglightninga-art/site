@@ -926,6 +926,18 @@ a.photo-cell { cursor: pointer; }
   color: var(--accent-contrast);
 }
 
+/* Each department chip opens with its logo, the same mark as the sidebar. */
+.tab-logo {
+  width: 18px;
+  height: 18px;
+  margin: 0 7px 0 -6px;
+  flex: none;
+  border-radius: 50%;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 /* The current place: a warm green dot inside the chip with a soft halo that
    grows straight out of it — a filled disc, so there is no gap between the
    dot and the halo — and fades, on a loop. Reads as «live right now». */
