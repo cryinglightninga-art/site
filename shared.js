@@ -9,7 +9,7 @@
 // Pictures the scripts build get this stamp on the end of their address.
 // A file keeps its name when its contents change, and without the stamp a
 // browser goes on showing the copy it already has.
-var ASSET_V = '202612151225';
+var ASSET_V = '202612151231';
 
 window.PF = (function () {
   'use strict';
@@ -873,7 +873,7 @@ window.PF = (function () {
         var cell = el('div');
         var label = el('div', 'meta-label');
         label.textContent = field.label;
-        // A field may carry a round mark before its text, so a product name
+        // A field may carry a round mark after its text, so a product name
         // reads with the same logo the sidebar uses.
         var value = el('div', 'meta-value' + (field.icon ? ' has-icon' : ''));
         if (field.icon) {
@@ -881,8 +881,8 @@ window.PF = (function () {
           mark.style.backgroundImage = 'url("' + field.icon + '")';
           var text = el('span');
           text.textContent = field.value;
-          value.appendChild(mark);
           value.appendChild(text);
+          value.appendChild(mark);
         } else {
           value.textContent = field.value;
         }

@@ -135,12 +135,12 @@ img.is-swapping {
 .meta-value.has-icon {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .meta-logo {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex: none;
   border-radius: 50%;
   background-color: var(--bg-secondary);
@@ -893,7 +893,9 @@ a.photo-cell { cursor: pointer; }
 .tabs {
   display: flex;
   gap: 8px;
-  margin: 0 0 28px;
+  /* Room above the chips for the «now» tag, which the scroller would clip. */
+  padding: 8px 0 0 6px;
+  margin: -8px 0 28px -6px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -902,6 +904,7 @@ a.photo-cell { cursor: pointer; }
 .tabs::-webkit-scrollbar { display: none; }
 
 .tab {
+  position: relative;
   font-family: inherit;
   border: none;
   white-space: nowrap;
@@ -925,23 +928,22 @@ a.photo-cell { cursor: pointer; }
   color: var(--accent-contrast);
 }
 
-/* «now» on the current place: a mark on the chip, not a word in its label. */
+/* «now» on the current place: a small tag pinned to the chip's top-left
+   corner, in the WB Bank pink, with a ring of page colour to lift it off. */
 .tab-badge {
-  margin-left: 7px;
-  margin-right: -4px;
+  position: absolute;
+  top: -7px;
+  left: -5px;
   font-size: 10px;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 3px 6px 4px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0 6px 1px;
   border-radius: 980px;
-  background: var(--surface-strong);
-  color: var(--text-secondary);
-}
-
-.tab.is-active .tab-badge {
-  background: rgba(255, 255, 255, 0.22);
-  color: var(--accent-contrast);
+  background: #ff00ff;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px var(--bg);
+  pointer-events: none;
 }
 
 @media (hover: hover) {
