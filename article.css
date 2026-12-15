@@ -1184,10 +1184,13 @@ a.photo-cell { cursor: pointer; }
 
 /* ── Photo editor strip ─────────────────────────────────────────────────── */
 
-.edit-rail-wrap { position: relative; }
+/* The strip is as tall as the shots of the other projects below it: one
+   1440×1047 screen across the column on a phone, two side by side from
+   desktop up. */
+.edit-rail-wrap { position: relative; container-type: inline-size; }
 
 .edit-rail {
-  --edit-h: 260px;
+  --edit-h: calc(100cqw * 1047 / 1440);
   display: flex;
   gap: 12px;
   overflow-x: auto;
@@ -1337,7 +1340,7 @@ a.photo-cell { cursor: pointer; }
   .stat-value { font-size: 40px; line-height: 46px; }
   .shot-pair { grid-template-columns: 1fr 1fr; }
   .shot-trio { grid-template-columns: 1fr 1.40625fr 1.40625fr; }
-  .edit-rail { --edit-h: 420px; }
+  .edit-rail { --edit-h: calc((100cqw - 12px) / 2 * 1047 / 1440); }
   .project .stat-row { grid-template-columns: repeat(3, 1fr); }
   .project .stat-value { font-size: 26px; line-height: 32px; }
   /* Product carries a short description, so its column is the widest. */
