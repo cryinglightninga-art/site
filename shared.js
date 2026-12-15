@@ -9,7 +9,7 @@
 // Pictures the scripts build get this stamp on the end of their address.
 // A file keeps its name when its contents change, and without the stamp a
 // browser goes on showing the copy it already has.
-var ASSET_V = '202612151335';
+var ASSET_V = '202612151341';
 
 window.PF = (function () {
   'use strict';
@@ -30,8 +30,7 @@ window.PF = (function () {
       copied: 'Почта скопирована',
       copyFailed: 'Не удалось скопировать',
       exp: [
-        { id: 'wb-bank', company: 'WB Bank', role: 'Senior Product Designer', dates: '2026 — н.в.' },
-        { id: 'wb-partners', company: 'WB Partners', role: 'Senior Product Designer', dates: '2024 — 2026' },
+        { id: 'wildberries', company: 'Wildberries', role: 'Senior Product Designer', dates: '2024 — н.в.' },
         { id: 'mujo', company: 'Mujo', role: 'Product Designer', dates: '2024 — 2025' },
         { id: 'teamly', company: 'Teamly', role: 'Web Designer', dates: '2023 — 2024' },
         { id: 'other', company: 'Другое', role: 'Graphic Designer', dates: '2020 — 2023' }
@@ -47,8 +46,7 @@ window.PF = (function () {
       copied: 'Email copied',
       copyFailed: 'Could not copy',
       exp: [
-        { id: 'wb-bank', company: 'WB Bank', role: 'Senior Product Designer', dates: '2026 — now' },
-        { id: 'wb-partners', company: 'WB Partners', role: 'Senior Product Designer', dates: '2024 — 2026' },
+        { id: 'wildberries', company: 'Wildberries', role: 'Senior Product Designer', dates: '2024 — now' },
         { id: 'mujo', company: 'Mujo', role: 'Product Designer', dates: '2024 — 2025' },
         { id: 'teamly', company: 'Teamly', role: 'Web Designer', dates: '2023 — 2024' },
         { id: 'other', company: 'Other', role: 'Graphic Designer', dates: '2020 — 2023' }
@@ -66,8 +64,7 @@ window.PF = (function () {
   ];
 
   var LOGO_SRC = {
-    'wb-bank': [{ src: 'assets/logo-wb-bank.svg', zoom: '100% 100%' }],
-    'wb-partners': [{ src: 'assets/logo-wb-partners-icon.svg', zoom: '100% 100%' }],
+    wildberries: [{ src: 'assets/logo-wb-bank.svg', zoom: '100% 100%' }],
     mujo: [{ src: 'assets/logo-mujo.webp', zoom: '100% 100%' }],
     teamly: [{ src: 'assets/logo-teamly.webp', zoom: '100% 100%' }],
     other: ['assets/logo-au-1.webp', 'assets/logo-au-2.webp']

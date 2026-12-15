@@ -46,7 +46,7 @@
 
   var COPY = {
     ru: {
-      typeLabel: 'Проект',
+      typeLabel: 'Компания',
       title: 'Wildberries — крупнейший маркетплейс\u00A0СНГ',
       tabs: { partners: 'WB Partners', bank: 'WB Bank' },
 
@@ -119,7 +119,7 @@
     },
 
     en: {
-      typeLabel: 'Project',
+      typeLabel: 'Company',
       title: 'Wildberries — the largest marketplace in\u00A0the\u00A0CIS',
       tabs: { partners: 'WB Partners', bank: 'WB Bank' },
 
@@ -236,21 +236,27 @@
     return ul;
   }
 
-  // Three numbers, no plot: unrelated measures share no scale, so a bar behind
-  // them would compare things that cannot be compared.
-  function stats(items) {
-    var row = el('div', 'stat-row');
-    items.forEach(function (item) {
-      var card = el('div', 'stat');
-      var value = el('div', 'stat-value');
-      value.textContent = item.value;
-      var label = el('div', 'stat-label');
-      label.textContent = item.label;
-      card.appendChild(value);
-      card.appendChild(label);
-      row.appendChild(card);
+  // «What I did» ends with the numbers: the same list, the figure in bold
+  // and full colour so it reads first, the caption after it.
+  function doneList(done, stats) {
+    var ul = el('ul', 'block-list');
+    var total = done.length + stats.length;
+    function tail(i) { return i === total - 1 ? '.' : ';'; }
+    done.forEach(function (text, i) {
+      var li = el('li');
+      li.textContent = text.replace(/[;.]$/, '') + tail(i);
+      ul.appendChild(li);
     });
-    return row;
+    stats.forEach(function (item, j) {
+      var li = el('li');
+      var num = el('strong', 'li-num');
+      num.textContent = item.value;
+      li.appendChild(num);
+      var label = item.label.charAt(0).toLowerCase() + item.label.slice(1);
+      li.appendChild(document.createTextNode(' \u2014 ' + label + tail(done.length + j)));
+      ul.appendChild(li);
+    });
+    return ul;
   }
 
   var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
@@ -293,9 +299,7 @@
     var editor = el('section', 'project');
     editor.appendChild(ui.block(c.introLabel, c.introText + ' ' + c.contextText, 'is-large'));
     editor.appendChild(ui.sectionHeading(c.doneLabel));
-    editor.appendChild(list(c.done));
-    // The numbers close «What I did» rather than opening a section of their own.
-    editor.appendChild(stats(c.stats));
+    editor.appendChild(doneList(c.done, c.stats));
     editor.appendChild(editorRail(c));
     panel.appendChild(editor);
 

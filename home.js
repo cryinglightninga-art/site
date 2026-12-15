@@ -15,7 +15,7 @@
     ru: {
       emptyLabel: 'Здесь пока ничего нет',
       filters: { all: 'Все', project: 'Проекты', article: 'Статьи' },
-      typeLabels: { project: 'Проект', article: 'Статья', pet: 'Pet проект' },
+      typeLabels: { project: 'Проект', article: 'Статья', pet: 'Pet проект', company: 'Компания' },
       soonLabel: 'Скоро',
       tiles: [
         'EasyGoing — планировщик совместных поездок',
@@ -32,7 +32,7 @@
     en: {
       emptyLabel: 'Nothing here yet',
       filters: { all: 'All', project: 'Projects', article: 'Articles' },
-      typeLabels: { project: 'Project', article: 'Article', pet: 'Pet project' },
+      typeLabels: { project: 'Project', article: 'Article', pet: 'Pet project', company: 'Company' },
       soonLabel: 'Soon',
       tiles: [
         'EasyGoing — a planner for shared trips',
@@ -59,7 +59,7 @@
   // Cover treatment per tile. Order matches COPY[lang].tiles.
   var TILE_META = [
     { type: 'project', c1: '#dfe3e6', c2: '#c3cad0', phones: true, href: 'easygoing.html' },
-    { type: 'project', c1: '#d3d8dc', c2: '#b3bcc2', cover: 'assets/cover-wb-art.png', bg: '#1f1f1f', coverSize: '44.5% auto', coverPos: 'center 48.6%', href: 'wb.html' },
+    { type: 'project', badge: 'company', c1: '#d3d8dc', c2: '#b3bcc2', cover: 'assets/cover-wb-light.svg', coverDark: 'assets/cover-wb-dark.svg', bg: 'var(--bg-secondary)', coverSize: '71.4% auto', coverPos: '50.7% 50%', href: 'wb.html' },
     { type: 'project', c1: '#dcd6cc', c2: '#c8c0b1', shapeAlt: true, stack: true, href: 'mujo.html' },
     { type: 'article', c1: '#e4e0d8', c2: '#d3cdc0', shapeAlt: true, video: 'assets/animation.mp4', href: 'animation-challenge.html' },
     { type: 'project', c1: '#d9d9dc', c2: '#bdbdc2', shape: true, fan: true, href: 'airtrip.html' },

@@ -1158,6 +1158,10 @@ a.photo-cell { cursor: pointer; }
 .project .block.is-tight { margin-bottom: 20px; }
 .project .section-heading { margin: 32px 0 14px; }
 .project .block-list { margin-bottom: 0; }
+.block-list .li-num { color: var(--text-primary); font-weight: 600; }
+/* The strip sits as far below «What I did» as the heading sits below the
+   paragraph above it. */
+.project .block-list + .edit-rail-wrap { margin-top: 32px; }
 /* The results close «What I did»: soft cards with no outline, the number
    with its caption beside it. One per row on a phone, three on desktop. */
 .project .block-list + .stat-row { margin-top: 20px; }
