@@ -277,11 +277,12 @@
 .tile.in-view .phones-wrap.is-ready .phone-left  { transition-delay: 0.1s; }
 .tile.in-view .phones-wrap.is-ready .phone-right { transition-delay: 0.18s; }
 
-/* Pointing at the card brings the row forward to its full size. Only where
-   there is a real pointer: on a touch screen the card carries no hover, and
-   the row would simply stay large. */
+/* Pointing at the card brings the row a little forward — half the step it
+   used to take, so the screens grow gently rather than jump. Only where there
+   is a real pointer: on a touch screen the card carries no hover, and the row
+   would simply stay large. */
 @media (hover: hover) and (pointer: fine) {
-  .tile.in-view:hover .phones-row { transform: none; }
+  .tile.in-view:hover .phones-row { transform: scale(0.97); }
 }
 
 /* A phone keeps the reveal on for every card it has passed, and each kept
