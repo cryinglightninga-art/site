@@ -131,6 +131,25 @@ img.is-swapping {
   font-weight: 500;
 }
 
+/* A product name carries the same round mark as the sidebar. */
+.meta-value.has-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-logo {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 1px var(--card-border);
+}
+
 /* ── Prose ────────────────────────────────────────────────────────────────── */
 
 .block { margin-bottom: 32px; }
@@ -903,6 +922,25 @@ a.photo-cell { cursor: pointer; }
 
 .tab.is-active {
   background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* «now» on the current place: a mark on the chip, not a word in its label. */
+.tab-badge {
+  margin-left: 7px;
+  margin-right: -4px;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 6px 4px;
+  border-radius: 980px;
+  background: var(--surface-strong);
+  color: var(--text-secondary);
+}
+
+.tab.is-active .tab-badge {
+  background: rgba(255, 255, 255, 0.22);
   color: var(--accent-contrast);
 }
 

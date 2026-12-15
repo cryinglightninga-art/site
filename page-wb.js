@@ -47,12 +47,11 @@
     ru: {
       typeLabel: 'Проект',
       title: 'Wildberries',
-      tabs: { editor: 'Фоторедактор', other: 'Другие проекты', bank: 'WB Банк · сейчас' },
+      tabs: { editor: 'Фоторедактор', other: 'Другие проекты', bank: 'WB Bank' },
 
       editor: {
         meta: [
-          { label: 'Компания', value: 'WB Partners' },
-          { label: 'Роль', value: 'Старший продуктовый дизайнер' },
+          { label: 'Продукт', value: 'WB Partners', icon: 'assets/logo-wb-partners-icon.svg' },
           { label: 'Год', value: '2025–2026' },
           { label: 'Команда', value: '2 дизайнера' },
           { label: 'Формат', value: 'B2B' }
@@ -91,8 +90,7 @@
 
       other: {
         meta: [
-          { label: 'Компания', value: 'WB Partners' },
-          { label: 'Роль', value: 'Продуктовый дизайнер' },
+          { label: 'Продукт', value: 'WB Partners', icon: 'assets/logo-wb-partners-icon.svg' },
           { label: 'Год', value: '2024–2025' },
           { label: 'Команда', value: 'Более 2 дизайнеров' },
           { label: 'Формат', value: 'B2B' }
@@ -123,13 +121,12 @@
 
       bank: {
         meta: [
-          { label: 'Компания', value: 'WB Банк' },
-          { label: 'Роль', value: 'Продуктовый дизайнер' },
+          { label: 'Продукт', value: 'WB Bank', icon: 'assets/logo-wb-bank.svg' },
           { label: 'Год', value: '2026 — сейчас' },
           { label: 'Формат', value: 'B2C' }
         ],
         paras: [
-          'С августа 2026 работаю в WB Банке над банковскими продуктами: платежи и переводы, апгрейд ВБ Кошелька, ЦФА и Инвесткопилка.'
+          'С августа 2026 работаю в WB Bank над банковскими продуктами: платежи и переводы, апгрейд WB Кошелька, ЦФА и Инвесткопилка.'
         ]
       }
     },
@@ -137,12 +134,11 @@
     en: {
       typeLabel: 'Project',
       title: 'Wildberries',
-      tabs: { editor: 'Photo editor', other: 'Other projects', bank: 'WB Bank · now' },
+      tabs: { editor: 'Photo editor', other: 'Other projects', bank: 'WB Bank' },
 
       editor: {
         meta: [
-          { label: 'Company', value: 'WB Partners' },
-          { label: 'Role', value: 'Sr. Product Designer' },
+          { label: 'Product', value: 'WB Partners', icon: 'assets/logo-wb-partners-icon.svg' },
           { label: 'Year', value: '2025–2026' },
           { label: 'Team', value: '2 designers' },
           { label: 'Format', value: 'B2B' }
@@ -181,8 +177,7 @@
 
       other: {
         meta: [
-          { label: 'Company', value: 'WB Partners' },
-          { label: 'Role', value: 'Product Designer' },
+          { label: 'Product', value: 'WB Partners', icon: 'assets/logo-wb-partners-icon.svg' },
           { label: 'Year', value: '2024–2025' },
           { label: 'Team', value: 'More than 2 designers' },
           { label: 'Format', value: 'B2B' }
@@ -213,8 +208,7 @@
 
       bank: {
         meta: [
-          { label: 'Company', value: 'WB Bank' },
-          { label: 'Role', value: 'Product Designer' },
+          { label: 'Product', value: 'WB Bank', icon: 'assets/logo-wb-bank.svg' },
           { label: 'Year', value: '2026 — now' },
           { label: 'Format', value: 'B2C' }
         ],
@@ -396,6 +390,12 @@
         type: 'button'
       });
       btn.textContent = t.tabs[key];
+      // The current place carries a small mark instead of a word in the label.
+      if (key === 'bank') {
+        var nowMark = el('span', 'tab-badge');
+        nowMark.textContent = 'now';
+        btn.appendChild(nowMark);
+      }
       btn.addEventListener('click', function () {
         if (active === key) return;
         active = key;

@@ -9,7 +9,7 @@
 // Pictures the scripts build get this stamp on the end of their address.
 // A file keeps its name when its contents change, and without the stamp a
 // browser goes on showing the copy it already has.
-var ASSET_V = '202612151215';
+var ASSET_V = '202612151225';
 
 window.PF = (function () {
   'use strict';
@@ -30,7 +30,7 @@ window.PF = (function () {
       copied: 'Почта скопирована',
       copyFailed: 'Не удалось скопировать',
       exp: [
-        { id: 'wb-bank', company: 'WB Банк', role: 'Sr. Product Designer', dates: '2026 — н.в.' },
+        { id: 'wb-bank', company: 'WB Bank', role: 'Sr. Product Designer', dates: '2026 — н.в.' },
         { id: 'wb-partners', company: 'WB Partners', role: 'Sr. Product Designer', dates: '2024 — 2026' },
         { id: 'mujo', company: 'Mujo', role: 'Product Designer', dates: '2024 — 2025' },
         { id: 'teamly', company: 'Teamly', role: 'Web Designer', dates: '2023 — 2024' },
@@ -873,8 +873,19 @@ window.PF = (function () {
         var cell = el('div');
         var label = el('div', 'meta-label');
         label.textContent = field.label;
-        var value = el('div', 'meta-value');
-        value.textContent = field.value;
+        // A field may carry a round mark before its text, so a product name
+        // reads with the same logo the sidebar uses.
+        var value = el('div', 'meta-value' + (field.icon ? ' has-icon' : ''));
+        if (field.icon) {
+          var mark = el('span', 'meta-logo');
+          mark.style.backgroundImage = 'url("' + field.icon + '")';
+          var text = el('span');
+          text.textContent = field.value;
+          value.appendChild(mark);
+          value.appendChild(text);
+        } else {
+          value.textContent = field.value;
+        }
         cell.appendChild(label);
         cell.appendChild(value);
         grid.appendChild(cell);
