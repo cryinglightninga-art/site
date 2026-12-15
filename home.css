@@ -732,6 +732,22 @@
   }
 }
 
+/* ── Phone: picture covers keep their own layer ──────────────────────────── */
+
+/* The three cards drawn as a background picture (Wildberries, the desk, the
+   interview) blinked each time they came back on screen: the reveal now plays
+   again on every return, and each time the cover's transform changed, Safari
+   built a fresh layer for it and painted the picture into it from scratch —
+   a frame of empty card. Here a still cover has no transform to change at
+   all, and every cover keeps one layer for as long as the page is open, so
+   the picture is painted once and only moved after that. */
+@media (max-width: 899px) {
+  .cover {
+    transform: none;
+    will-change: transform;
+  }
+}
+
 /* ── Reduced motion ───────────────────────────────────────────────────────── */
 
 /* With Reduce Motion on, the covers used to snap while the labels still faded
