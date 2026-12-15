@@ -285,6 +285,16 @@
   .tile.in-view:hover .phones-row { transform: scale(0.97); }
 }
 
+/* On a wide screen the screens rest a bit smaller in the card; the hover
+   step stays the same 3%. */
+@media (min-width: 900px) {
+  .phones-row { transform: scale(0.88); }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .tile.in-view:hover .phones-row { transform: scale(0.91); }
+}
+
 /* A phone keeps the reveal on for every card it has passed, and each kept
    transform is a layer the browser has to hold. Ten of them over pictures of
    this size is what makes Safari throw decoded images away and fetch them back
