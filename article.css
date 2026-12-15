@@ -893,9 +893,10 @@ a.photo-cell { cursor: pointer; }
 .tabs {
   display: flex;
   gap: 8px;
-  /* Room above the chips for the «now» tag, which the scroller would clip. */
-  padding: 8px 0 0 6px;
-  margin: -8px 0 28px -6px;
+  /* Room above and to the right of the chips for the «now» tag, which the
+     scroller would otherwise clip. */
+  padding: 8px 8px 0 0;
+  margin: -8px 0 28px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -928,22 +929,30 @@ a.photo-cell { cursor: pointer; }
   color: var(--accent-contrast);
 }
 
-/* «now» on the current place: a small tag pinned to the chip's top-left
-   corner, in the WB Bank pink, with a ring of page colour to lift it off. */
+/* «now» on the current place: a small frosted-glass tag pinned to the chip's
+   top-right corner — no colour of its own, it takes the tone of what is
+   behind it. */
 .tab-badge {
   position: absolute;
-  top: -7px;
-  left: -5px;
+  top: -8px;
+  right: -6px;
   font-size: 10px;
   line-height: 14px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.01em;
-  padding: 0 6px 1px;
+  padding: 1px 7px 2px;
   border-radius: 980px;
-  background: #ff00ff;
-  color: #ffffff;
-  box-shadow: 0 0 0 2px var(--bg);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
   pointer-events: none;
+}
+
+[data-theme="dark"] .tab-badge {
+  background: rgba(60, 60, 60, 0.5);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 @media (hover: hover) {
