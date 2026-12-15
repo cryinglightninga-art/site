@@ -9,7 +9,7 @@
 // Pictures the scripts build get this stamp on the end of their address.
 // A file keeps its name when its contents change, and without the stamp a
 // browser goes on showing the copy it already has.
-var ASSET_V = '202612151238';
+var ASSET_V = '202612151247';
 
 window.PF = (function () {
   'use strict';
@@ -59,7 +59,7 @@ window.PF = (function () {
   var CONTACT_LINKS = [
     { label: 'a.urzhanova@gmail.com', copy: 'a.urzhanova@gmail.com' },
     // One PDF, English page first, Russian second.
-    { label: 'CV', href: 'assets/cv.pdf', target: '_blank' },
+    { label: 'CV', href: 'assets/cv.pdf?v=' + ASSET_V, target: '_blank' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/urzhanovaa/', target: '_blank' },
     { label: 'Telegram', href: 'https://t.me/urzhanovaa', target: '_blank' },
     { label: 'Instagram', href: 'https://www.instagram.com/urzhanovaa/', target: '_blank' }

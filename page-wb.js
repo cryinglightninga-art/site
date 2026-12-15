@@ -390,11 +390,11 @@
         type: 'button'
       });
       btn.textContent = t.tabs[key];
-      // The current place carries a small mark instead of a word in the label.
+      // The current place carries a pulsing green dot, like a live activity,
+      // instead of a word in the label.
       if (key === 'bank') {
-        var nowMark = el('span', 'tab-badge');
-        nowMark.textContent = 'now';
-        btn.appendChild(nowMark);
+        var live = el('span', 'tab-live', { role: 'img', 'aria-label': 'now' });
+        btn.appendChild(live);
       }
       btn.addEventListener('click', function () {
         if (active === key) return;

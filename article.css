@@ -893,10 +893,7 @@ a.photo-cell { cursor: pointer; }
 .tabs {
   display: flex;
   gap: 8px;
-  /* Room above and to the right of the chips for the «now» tag, which the
-     scroller would otherwise clip. */
-  padding: 8px 8px 0 0;
-  margin: -8px 0 28px;
+  margin: 0 0 28px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -929,30 +926,36 @@ a.photo-cell { cursor: pointer; }
   color: var(--accent-contrast);
 }
 
-/* «now» on the current place: a small frosted-glass tag pinned to the chip's
-   top-right corner — no colour of its own, it takes the tone of what is
-   behind it. */
-.tab-badge {
-  position: absolute;
-  top: -8px;
-  right: -6px;
-  font-size: 10px;
-  line-height: 14px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  padding: 1px 7px 2px;
-  border-radius: 980px;
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(10px) saturate(160%);
-  backdrop-filter: blur(10px) saturate(160%);
-  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
-  pointer-events: none;
+/* The current place: a green dot inside the chip with a ring that grows out
+   of it and fades, on a loop — reads as «live right now». */
+.tab-live {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  margin-right: -2px;
+  border-radius: 50%;
+  background: #34c759;
+  flex: none;
 }
 
-[data-theme="dark"] .tab-badge {
-  background: rgba(60, 60, 60, 0.5);
-  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 1px 3px rgba(0, 0, 0, 0.4);
+.tab-live::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(52, 199, 89, 0.5);
+  animation: tab-live-pulse 1.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+@keyframes tab-live-pulse {
+  0%   { transform: scale(1);   opacity: 1; }
+  70%  { opacity: 0.35; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-live::before { animation: none; transform: scale(1.75); opacity: 0.6; }
 }
 
 @media (hover: hover) {
