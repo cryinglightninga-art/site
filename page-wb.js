@@ -294,7 +294,7 @@
     editor.appendChild(ui.block(c.introLabel, c.introText + ' ' + c.contextText, 'is-large'));
     editor.appendChild(ui.sectionHeading(c.doneLabel));
     editor.appendChild(list(c.done));
-    editor.appendChild(ui.sectionHeading(c.resultLabel));
+    // The numbers close «What I did» rather than opening a section of their own.
     editor.appendChild(stats(c.stats));
     editor.appendChild(editorRail(c));
     panel.appendChild(editor);
